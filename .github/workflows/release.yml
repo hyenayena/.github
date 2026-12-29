@@ -1,0 +1,47 @@
+# Releases a module (or yenapi) when a pull request with a new version reaches main: the version in yena.json, else in
+# package.json. Makes the tag v<version> and the GitHub release with its notes. A version that has its tag is left alone.
+# yena, yenadoer and yenapin have release workflows of their own (they build and sign), with the same notes.
+name: release
+on:
+  workflow_call:
+    outputs:
+      released:
+        description: The version this run released, or nothing
+        value: ${{ jobs.release.outputs.released }}
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      released: ${{ steps.release.outputs.released }}
+    concurrency:
+      group: release-${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          path: repo
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hyenayena/.github
+          path: tools
+      - name: release
+        id: release
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=package.json; [ ! -f yena.json ] || file=yena.json
+          version=$(jq -er .version "$file")
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "::notice::v$version is already released; a new release needs a new version in $file"
+            exit 0
+          fi
+          node ../tools/release/notes.mjs "$GITHUB_REPOSITORY" "$version" > ../notes.md
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "${GITHUB_REPOSITORY#*/} $version" --notes-file ../notes.md
+          echo "released=$version" >> "$GITHUB_OUTPUT"

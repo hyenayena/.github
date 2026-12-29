@@ -1,0 +1,106 @@
+{
+	"default": {
+		"title": "yena",
+		"line": ""
+	},
+	"yena": {
+		"title": "yena",
+		"line": "The app: your chats, questions and console in the terminal"
+	},
+	"yenapi": {
+		"title": "yenapi",
+		"line": "The server that loads the modules"
+	},
+	"yenadoer": {
+		"title": "yenadoer",
+		"line": "Lets yena work in the folders you allow, on your own machine"
+	},
+	"yenapin": {
+		"title": "yenapin",
+		"line": "Firmware of the round pin on your desk"
+	},
+	"account": {
+		"title": "yena/account",
+		"line": "Keys and logins, used without being seen"
+	},
+	"chat": {
+		"title": "yena/chat",
+		"line": "One chat for every model"
+	},
+	"clan": {
+		"title": "yena/clan",
+		"line": "Several personas at one table"
+	},
+	"claude": {
+		"title": "yena/claude",
+		"line": "Claude Code as a chat model"
+	},
+	"core": {
+		"title": "yena/core",
+		"line": "The console and the terminal UI"
+	},
+	"dev": {
+		"title": "yena/dev",
+		"line": "Checks and tests with live progress"
+	},
+	"doer": {
+		"title": "yena/doer",
+		"line": "Your own machines, in the folders you allow"
+	},
+	"gemini": {
+		"title": "yena/gemini",
+		"line": "Gemini as a chat model"
+	},
+	"grok": {
+		"title": "yena/grok",
+		"line": "Grok as a chat model"
+	},
+	"http": {
+		"title": "yena/http",
+		"line": "Web requests and pages as Markdown"
+	},
+	"interact": {
+		"title": "yena/interact",
+		"line": "Pages and graphs the assistant makes for you"
+	},
+	"md": {
+		"title": "yena/md",
+		"line": "Instructions, agents and skills in one place"
+	},
+	"monitor": {
+		"title": "yena/monitor",
+		"line": "Watches a script and tells the chat"
+	},
+	"phantom": {
+		"title": "yena/phantom",
+		"line": "Notes on code that never enter the file"
+	},
+	"pin": {
+		"title": "yena/pin",
+		"line": "Your chat on a round screen, by touch and voice"
+	},
+	"project": {
+		"title": "yena/project",
+		"line": "Projects, isolation and parallel copies"
+	},
+	"rules": {
+		"title": "yena/rules",
+		"line": "What may be read, written and exported"
+	},
+	"scheduler": {
+		"title": "yena/scheduler",
+		"line": "Runs actions on a schedule"
+	},
+	"task": {
+		"title": "yena/task",
+		"line": "Task files with statuses and epics"
+	},
+	"voice": {
+		"title": "yena/voice",
+		"line": "Speech to text and back"
+	},
+	"web": {
+		"title": "yena/web",
+		"line": "Modules' pages behind a sign-in"
+	}
+}
